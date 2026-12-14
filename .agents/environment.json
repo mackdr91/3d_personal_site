@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund && npm run build",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ]
+}
