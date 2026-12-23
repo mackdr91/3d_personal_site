@@ -1,0 +1,33 @@
+# Author: Domonick Mack
+# Date: 2026-12-23
+# Description: Local orchestration — `web` is the hot-reloading dev server;
+#              `prod` (profile: prod) serves the production build via nginx.
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VITE_USE_POLLING: ${VITE_USE_POLLING:-true}
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: prod
+    ports:
+      - "${PROD_PORT:-8080}:8080"

@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Procedurally paints and caches canvas textures used for the framed digital drawings.
+ */
+
 import * as THREE from 'three';
 import { DigitalDrawing } from '../types/portfolio';
 

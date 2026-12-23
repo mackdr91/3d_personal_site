@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Root application component; wires GitHub data, active zone state, modal state and keyboard navigation into the 3D scene and HUD.
+ */
+
 import { useCallback, useEffect, useState } from 'react';
 import {
   CONTACT_PROFILE,

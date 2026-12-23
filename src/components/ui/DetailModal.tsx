@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Native dialog-based detail modal for artworks, repositories, resume entries and the contact form.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import {
   X,
@@ -31,7 +37,8 @@ function canTransitionDisplay(): boolean {
   const probe = document.createElement('div');
   probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
   document.body.appendChild(probe);
-  getComputedStyle(probe).display;
+  // Read computed style to force a style flush before toggling display.
+  void getComputedStyle(probe).display;
   probe.style.display = 'none';
   supportsDisplayTransition = getComputedStyle(probe).display === 'block';
   probe.remove();
@@ -88,6 +95,13 @@ export function DetailModal({ payload, onClose }: DetailModalProps) {
     onClose();
   };
 
+  // Keep a ref to the latest close handler so the once-bound DOM listeners below
+  // never call a stale `onClose` captured from an earlier render.
+  const closeTopLayerRef = useRef(closeTopLayer);
+  useEffect(() => {
+    closeTopLayerRef.current = closeTopLayer;
+  });
+
   // Fallback for browsers without native HTMLDialogElement.prototype.closedBy support (e.g., Safari)
   // and intercept `cancel` event so Esc also runs the exit animation cleanly.
   useEffect(() => {
@@ -96,7 +110,7 @@ export function DetailModal({ payload, onClose }: DetailModalProps) {
 
     const handleCancel = (event: Event) => {
       event.preventDefault();
-      void closeTopLayer();
+      void closeTopLayerRef.current();
     };
 
     const handleBackdropClick = (event: MouseEvent) => {
@@ -110,7 +124,7 @@ export function DetailModal({ payload, onClose }: DetailModalProps) {
         event.clientX <= rect.left + rect.width;
 
       if (!isDialogContent) {
-        void closeTopLayer();
+        void closeTopLayerRef.current();
       }
     };
 

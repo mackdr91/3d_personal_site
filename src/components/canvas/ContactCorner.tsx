@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: South contact lounge with drafting desk, guestbook and contact actions.
+ */
+
 import { useState } from 'react';
 import { Text, useCursor } from '@react-three/drei';
 import { CONTACT_PROFILE } from '../../data/portfolioData';

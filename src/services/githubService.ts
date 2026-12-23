@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Fetches public GitHub repositories with session caching and falls back to curated studio repos on failure.
+ */
+
 import { CURATED_GITHUB_REPOS } from '../data/portfolioData';
 import { GitHubRepoItem } from '../types/portfolio';
 

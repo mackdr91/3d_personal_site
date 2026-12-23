@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: West wall exhibit rendering resume milestones as framed prints and skills as brass plaques.
+ */
+
 import { useState } from 'react';
 import { Text, useCursor } from '@react-three/drei';
 import { RESUME_MILESTONES, SKILL_CLUSTERS } from '../../data/portfolioData';

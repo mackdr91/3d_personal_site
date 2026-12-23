@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Top-level react-three-fiber Canvas composing lighting, architecture and all exhibit walls.
+ */
+
 import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows } from '@react-three/drei';

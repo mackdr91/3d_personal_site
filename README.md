@@ -29,16 +29,40 @@ Designed for **Domonick Mack** (Navy Veteran, Datacenter Technician L2, SysAdmin
 
 ## Local Development
 
+### Docker (recommended)
+
 ```bash
-# Install dependencies
-npm install
+cp .env.example .env          # ports + file-watch polling; no secrets needed
+docker compose up -d --build  # dev server with hot reload at http://localhost:5173
+docker compose logs -f web    # tail logs
+docker compose down           # stop
 
-# Start local development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+# Production build served by nginx at http://localhost:8080
+docker compose --profile prod up -d --build prod
 ```
+
+### Node (without Docker)
+
+Requires Node 22.13+ (see `.nvmrc`).
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production bundle in dist/
+npm run preview    # serve dist/ locally
+```
+
+### Quality Checks
+
+| Command             | Purpose                                         |
+| ------------------- | ----------------------------------------------- |
+| `npm run lint`      | ESLint (TypeScript + React hooks rules)         |
+| `npm run typecheck` | TypeScript project type-check                   |
+| `npm test`          | Vitest unit tests                               |
+| `npm run ci`        | Lint, type-check, tests, `npm audit`, and build |
+
+GitHub Actions (`.github/workflows/ci.yml`) runs a gitleaks secret scan, the checks above, and a production Docker image build on every push and pull request to `main`.
+
+### Agent Runbooks
+
+Operational runbooks live in `.agents/skills/`: `dev-environment`, `ci-check`, and `pr-review-prep`.

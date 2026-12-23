@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: East wall exhibit rendering GitHub repositories as interactive frames with a pager.
+ */
+
 import { useState } from 'react';
 import { Text, useCursor } from '@react-three/drei';
 import { ActiveModalPayload, GitHubRepoItem } from '../../types/portfolio';
