@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Global design tokens, HUD layout, dock, modal and responsive styles for the 3D Atelier site.
+ */
+
 :root {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -92,13 +98,15 @@ body,
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .hud-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  white-space: nowrap;
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--surface-border);
@@ -704,6 +712,23 @@ body,
 .guestbook-form input:focus,
 .guestbook-form textarea:focus {
   border-color: var(--accent-amber);
+}
+
+/* Medium widths: collapse secondary pill labels to icons so the action row
+   stays on a single line and never drops over the 3D wall titles. */
+@media (max-width: 1100px) {
+  .hud-pill-label {
+    display: none;
+  }
+  .hud-brand {
+    min-width: 0;
+  }
+  .hud-subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 32ch;
+  }
 }
 
 @media (max-width: 760px) {

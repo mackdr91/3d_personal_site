@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Top header and bottom waypoint dock HUD overlay for navigating gallery zones and toggling lighting.
+ */
+
 import { useState } from 'react';
 import {
   Compass,
@@ -108,10 +114,13 @@ export function NavigationHud({
               className="hud-pill-btn"
               onClick={() => setEditingGh(true)}
               title="Click to sync another GitHub username onto the East Wall"
+              aria-label={`GitHub @${githubUsername} (${repoSource}). Change username`}
             >
               <RefreshCw size={14} className={isSyncingGithub ? 'spin-icon' : ''} />
               <span>
-                GitHub: <strong>@{githubUsername}</strong> ({repoSource})
+                <span className="hud-pill-label">GitHub: </span>
+                <strong>@{githubUsername}</strong>
+                <span className="hud-pill-label"> ({repoSource})</span>
               </span>
             </button>
           )}
@@ -122,9 +131,10 @@ export function NavigationHud({
             className="hud-pill-btn"
             onClick={onToggleGoldenHour}
             title="Toggle Skylight Lighting Mood"
+            aria-label={goldenHour ? 'Lighting: Golden Hour. Switch to Sunlit Day' : 'Lighting: Sunlit Day. Switch to Golden Hour'}
           >
             {goldenHour ? <Sunset size={15} /> : <Sun size={15} />}
-            <span>{goldenHour ? 'Golden Hour' : 'Sunlit Day'}</span>
+            <span className="hud-pill-label">{goldenHour ? 'Golden Hour' : 'Sunlit Day'}</span>
           </button>
 
           <button

@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Loft room geometry: floor, walls, skylights, beams, sculptures, planters and wall titles.
+ */
+
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { Text } from '@react-three/drei';
@@ -195,7 +201,7 @@ export function LoftArchitecture({ goldenHour, onSelectZone }: LoftArchitectureP
 
       {/* Studio Monstera / Olive Tree Planters */}
       {[
-        [7.2, 0, -6.2],
+        [7.6, 0, -5.9],
         [-7.2, 0, 5.2],
       ].map(([px, py, pz], idx) => (
         <group key={`planter-${idx}`} position={[px, py, pz]}>

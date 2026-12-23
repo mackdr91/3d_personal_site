@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Static portfolio content: camera waypoints, drawings, curated repos, resume milestones, skills and contact profile.
+ */
+
 import {
   CameraWaypoint,
   ContactProfile,
@@ -27,6 +33,7 @@ export const CAMERA_WAYPOINTS: Record<string, CameraWaypoint> = {
     subtitle: 'Full 3D Loft Perspective',
     position: [0, 5.4, 9.2],
     target: [0, 2.2, -1.5],
+    fitWidth: 15,
   },
   drawings: {
     id: 'drawings',
@@ -34,6 +41,8 @@ export const CAMERA_WAYPOINTS: Record<string, CameraWaypoint> = {
     subtitle: 'North Gallery Wall & Easel',
     position: [0, 3.2, 1.8],
     target: [0, 2.9, -7.8],
+    // Spans all three north-wall frames (outer edges at x = ±6.9) plus margin.
+    fitWidth: 14.4,
   },
   projects: {
     id: 'projects',
@@ -71,7 +80,7 @@ export const DIGITAL_DRAWINGS: DigitalDrawing[] = [
     palette: ['#E85D04', '#FAA307', '#1D3557', '#F4F1DE'],
     motif: 'solstice',
     aspect: [2.3, 2.9],
-    position: [-4.4, 3.05, -7.78],
+    position: [-5.6, 3.05, -7.78],
   },
   {
     id: 'drawing-2',
@@ -99,7 +108,7 @@ export const DIGITAL_DRAWINGS: DigitalDrawing[] = [
     palette: ['#E76F51', '#457B9D', '#1D1E2C', '#F1FAEE'],
     motif: 'architectural-dream',
     aspect: [2.3, 2.9],
-    position: [4.4, 3.05, -7.78],
+    position: [5.6, 3.05, -7.78],
   },
   {
     id: 'drawing-4',
@@ -113,7 +122,7 @@ export const DIGITAL_DRAWINGS: DigitalDrawing[] = [
     palette: ['#14213D', '#FCA311', '#E5E5E5', '#4CC9F0'],
     motif: 'nocturne-tide',
     aspect: [1.55, 1.95],
-    position: [-2.7, 1.92, -4.6],
+    position: [-2.65, 1.92, -5.5],
     featuredOnEasel: true,
   },
 ];

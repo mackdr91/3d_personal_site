@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: North wall exhibit with framed digital drawings and the studio easel.
+ */
+
 import { useMemo, useState } from 'react';
 import { Text, useCursor } from '@react-three/drei';
 import { DIGITAL_DRAWINGS } from '../../data/portfolioData';
@@ -72,16 +78,35 @@ function FramedArtwork({ drawing, onSelect }: FramedArtworkProps) {
           </mesh>
         </group>
 
-        {/* Easel Plaque */}
-        <Text
-          position={[0, -1.04, 0.14]}
-          fontSize={0.09}
-          color="#2B2623"
-          anchorX="center"
-          anchorY="middle"
-        >
-          {hovered ? 'CLICK TO INSPECT EASEL STUDY' : `EASEL STUDY · ${drawing.title.toUpperCase()}`}
-        </Text>
+        {/* Easel Plaque — a card hung from the shelf front so the title reads cleanly in front of the legs */}
+        <group position={[0, -1.03, 0.17]}>
+          <mesh castShadow>
+            <boxGeometry args={[1.42, 0.3, 0.02]} />
+            <meshStandardMaterial color={hovered ? '#1F2937' : '#FAF7F2'} roughness={0.7} />
+          </mesh>
+          <Text
+            position={[0, 0.075, 0.012]}
+            fontSize={0.05}
+            letterSpacing={0.12}
+            color={hovered ? '#FBBF24' : '#8A6A4A'}
+            anchorX="center"
+            anchorY="middle"
+          >
+            {hovered ? 'CLICK TO INSPECT' : 'EASEL STUDY'}
+          </Text>
+          <Text
+            position={[0, -0.035, 0.012]}
+            fontSize={0.072}
+            maxWidth={1.3}
+            textAlign="center"
+            lineHeight={1.15}
+            color={hovered ? '#F9FAFB' : '#2B2623'}
+            anchorX="center"
+            anchorY="middle"
+          >
+            {drawing.title}
+          </Text>
+        </group>
       </group>
     );
   }
@@ -163,13 +188,19 @@ function FramedArtwork({ drawing, onSelect }: FramedArtworkProps) {
   );
 }
 
+/** Camera offset (relative to the easel) used when focusing the easel study. */
+const EASEL_FOCUS_OFFSET: [number, number, number] = [1.1, 0.18, 2.8];
+/** Camera distance in front of a wall-hung frame when focusing it. */
+const FRAME_FOCUS_DISTANCE = 4.8;
+
 export function DrawingsWall({ onOpenModal, onFocusCamera }: DrawingsWallProps) {
   const handleSelectDrawing = (drawing: DigitalDrawing, dataUrl: string) => {
     const [x, y, z] = drawing.position;
     if (drawing.featuredOnEasel) {
-      onFocusCamera([-1.6, 2.1, -1.8], [x, y + 0.1, z]);
+      const [ox, oy, oz] = EASEL_FOCUS_OFFSET;
+      onFocusCamera([x + ox, y + oy, z + oz], [x, y + 0.1, z]);
     } else {
-      onFocusCamera([x, y, z + 4.8], [x, y, z]);
+      onFocusCamera([x, y, z + FRAME_FOCUS_DISTANCE], [x, y, z]);
     }
     onOpenModal({ type: 'drawing', item: drawing, generatedDataUrl: dataUrl });
   };

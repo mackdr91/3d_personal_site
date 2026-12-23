@@ -1,3 +1,9 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-23
+ * Description: Shared TypeScript types for zones, waypoints, artworks, repositories, resume entries and modal payloads.
+ */
+
 export type ZoneId = 'overview' | 'drawings' | 'projects' | 'resume' | 'contact';
 
 export interface CameraWaypoint {
@@ -6,6 +12,8 @@ export interface CameraWaypoint {
   subtitle: string;
   position: [number, number, number];
   target: [number, number, number];
+  /** World-space width that should stay visible at the target; the camera dollies back on narrow screens. */
+  fitWidth?: number;
 }
 
 export interface DigitalDrawing {
