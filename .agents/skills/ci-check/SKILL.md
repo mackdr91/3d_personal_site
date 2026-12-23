@@ -11,7 +11,7 @@ Mirrors `.github/workflows/ci.yml`. Run these checks in order:
 
 1. **File Headers:** Verify every modified/new code file contains the author header:
    `Author: Domonick Mack`
-   - Quick check: `git ls-files 'src/*' '*.ts' '*.js' '*.yml' Dockerfile nginx.conf | xargs grep -L "Author: Domonick Mack"`
+   - Quick check: `git ls-files 'src/*.ts*' 'src/*.css' 'scripts/*' '*.ts' '*.js' '*.yml' Dockerfile nginx.conf | xargs grep -L "Author: Domonick Mack"`
 2. **Secrets Scan:** Scan the codebase and staged diffs for exposed secrets or tracked `.env` files:
    - `git grep -nE "AIza|sk-[A-Za-z0-9]{20}|ghp_|gho_|BEGIN (RSA |EC )?PRIVATE KEY"`
    - `git ls-files | grep -E '^\.env$'` must return nothing.

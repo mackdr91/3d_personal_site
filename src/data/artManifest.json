@@ -1,0 +1,134 @@
+{
+  "img-0079": {
+    "source": "IMG_0079.PNG",
+    "sourceHash": "81ea056e50295c87",
+    "width": 3508,
+    "height": 2480,
+    "palette": [
+      "#48F3AB",
+      "#D7DA55",
+      "#FA3712",
+      "#5B2979"
+    ],
+    "wall": {
+      "src": "/art/img-0079-wall.webp",
+      "width": 1600,
+      "height": 1131
+    },
+    "full": {
+      "src": "/art/img-0079-full.webp",
+      "width": 3200,
+      "height": 2262
+    }
+  },
+  "img-0081": {
+    "source": "IMG_0081.PNG",
+    "sourceHash": "864b5cbdc0d1f280",
+    "width": 2480,
+    "height": 3508,
+    "palette": [
+      "#000100",
+      "#EDB309",
+      "#D64284",
+      "#664C04"
+    ],
+    "wall": {
+      "src": "/art/img-0081-wall.webp",
+      "width": 1131,
+      "height": 1600
+    },
+    "full": {
+      "src": "/art/img-0081-full.webp",
+      "width": 2262,
+      "height": 3200
+    }
+  },
+  "img-0112": {
+    "source": "IMG_0112.PNG",
+    "sourceHash": "6dcd41ce70874809",
+    "width": 2048,
+    "height": 2048,
+    "palette": [
+      "#FFFFFF",
+      "#FA110A",
+      "#020102",
+      "#870805"
+    ],
+    "wall": {
+      "src": "/art/img-0112-wall.webp",
+      "width": 1600,
+      "height": 1600
+    },
+    "full": {
+      "src": "/art/img-0112-full.webp",
+      "width": 2048,
+      "height": 2048
+    }
+  },
+  "img-2634": {
+    "source": "IMG_2634.JPG",
+    "sourceHash": "82fadd122fe31b2b",
+    "width": 1024,
+    "height": 1024,
+    "palette": [
+      "#FFFFFF",
+      "#040404",
+      "#A7A7A7",
+      "#585858"
+    ],
+    "wall": {
+      "src": "/art/img-2634-wall.webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "full": {
+      "src": "/art/img-2634-full.webp",
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "untitled-artwork-jpg": {
+    "source": "Untitled_Artwork.jpg",
+    "sourceHash": "3149ad6eb52c9efd",
+    "width": 3300,
+    "height": 2550,
+    "palette": [
+      "#DDDDDD",
+      "#050505",
+      "#979797",
+      "#484848"
+    ],
+    "wall": {
+      "src": "/art/untitled-artwork-jpg-wall.webp",
+      "width": 1600,
+      "height": 1236
+    },
+    "full": {
+      "src": "/art/untitled-artwork-jpg-full.webp",
+      "width": 3200,
+      "height": 2473
+    }
+  },
+  "untitled-artwork-png": {
+    "source": "Untitled_Artwork.png",
+    "sourceHash": "f812f94a561d74d1",
+    "width": 2048,
+    "height": 2048,
+    "palette": [
+      "#FFFFFF",
+      "#FD1749",
+      "#020402",
+      "#676767"
+    ],
+    "wall": {
+      "src": "/art/untitled-artwork-png-wall.webp",
+      "width": 1600,
+      "height": 1600
+    },
+    "full": {
+      "src": "/art/untitled-artwork-png-full.webp",
+      "width": 2048,
+      "height": 2048
+    }
+  }
+}

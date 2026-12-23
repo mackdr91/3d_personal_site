@@ -23,7 +23,28 @@ import {
   RESUME_MILESTONES,
   SKILL_CLUSTERS,
 } from '../../data/portfolioData';
-import { ActiveModalPayload } from '../../types/portfolio';
+import { ActiveModalPayload, ResolvedArtwork } from '../../types/portfolio';
+import { getOrCreateArtworkAsset } from '../../utils/proceduralArt';
+
+/**
+ * Lightbox image that walks a fallback chain on load errors:
+ * full-resolution image → optimised wall image → procedurally painted placeholder.
+ */
+function LightboxImage({ art }: { art: ResolvedArtwork }) {
+  const sources = [art.fullSrc, art.wallSrc].filter((s): s is string => Boolean(s));
+  const [attempt, setAttempt] = useState(0);
+  const src = attempt < sources.length ? sources[attempt] : getOrCreateArtworkAsset(art).dataUrl;
+
+  return (
+    <img
+      src={src}
+      alt={`${art.title} — ${art.medium}, ${art.year}`}
+      className="drawing-img"
+      decoding="async"
+      onError={() => setAttempt((a) => (a < sources.length ? a + 1 : a))}
+    />
+  );
+}
 
 interface DetailModalProps {
   payload: ActiveModalPayload;
@@ -168,11 +189,7 @@ export function DetailModal({ payload, onClose }: DetailModalProps) {
           {payload.type === 'drawing' && (
             <div className="modal-grid-drawing">
               <div className="drawing-preview-frame">
-                <img
-                  src={payload.item.imageUrl || payload.generatedDataUrl}
-                  alt={payload.item.title}
-                  className="drawing-img"
-                />
+                <LightboxImage key={payload.item.id} art={payload.item} />
               </div>
               <div className="drawing-details">
                 <span className="modal-eyebrow">

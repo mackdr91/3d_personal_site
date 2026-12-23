@@ -5,17 +5,26 @@
  */
 
 import * as THREE from 'three';
-import { DigitalDrawing } from '../types/portfolio';
+import { ArtMotif, Palette } from '../types/portfolio';
+import { motifFor } from './artwork';
+
+/** Minimal artwork fields needed to paint a placeholder canvas. */
+export interface PlaceholderSource {
+  id: string;
+  year: string;
+  palette: Palette;
+  motif?: ArtMotif;
+}
 
 const textureCache = new Map<string, { texture: THREE.CanvasTexture; dataUrl: string }>();
 
 /**
  * Generates a high-resolution procedural digital illustration texture & dataURL
  * for each artwork on the North Wall and Studio Easel.
- * If the user adds an external `imageUrl` in `portfolioData.ts`, the component
- * can load that image while keeping this generator as an instant artistic canvas.
+ * Real artwork images (see `src/data/artworks.ts`) replace this canvas; it remains
+ * the fallback when no image is set or an image fails to load.
  */
-export function getOrCreateArtworkAsset(drawing: DigitalDrawing): {
+export function getOrCreateArtworkAsset(drawing: PlaceholderSource): {
   texture: THREE.CanvasTexture;
   dataUrl: string;
 } {
@@ -28,6 +37,7 @@ export function getOrCreateArtworkAsset(drawing: DigitalDrawing): {
   const ctx = canvas.getContext('2d')!;
 
   const [c1, c2, c3, c4] = drawing.palette;
+  const motif = motifFor(drawing.id, drawing.motif);
 
   // Base atmospheric gradient
   const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
@@ -55,7 +65,7 @@ export function getOrCreateArtworkAsset(drawing: DigitalDrawing): {
   }
   ctx.restore();
 
-  if (drawing.motif === 'solstice') {
+  if (motif === 'solstice') {
     // Brutalist arches & glowing amber sun
     const sunGrad = ctx.createRadialGradient(512, 460, 20, 512, 460, 380);
     sunGrad.addColorStop(0, '#FFF8E7');
@@ -88,7 +98,7 @@ export function getOrCreateArtworkAsset(drawing: DigitalDrawing): {
     ctx.lineWidth = 85;
     ctx.strokeStyle = '#121F33';
     ctx.stroke();
-  } else if (drawing.motif === 'cyber-botanical') {
+  } else if (motif === 'cyber-botanical') {
     // Sunken glass conservatory & brass astrolabe rings
     ctx.strokeStyle = c2;
     ctx.lineWidth = 4;
@@ -132,7 +142,7 @@ export function getOrCreateArtworkAsset(drawing: DigitalDrawing): {
       drawLeaf(512, 460, a + 0.25, 0.8, i % 3 === 0 ? c2 : c1);
     }
     ctx.globalAlpha = 1;
-  } else if (drawing.motif === 'architectural-dream') {
+  } else if (motif === 'architectural-dream') {
     // Isometric blocks & dusk geometry
     const colors = [c1, c2, c3, c4];
     for (let row = 0; row < 6; row++) {

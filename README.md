@@ -27,6 +27,33 @@ Designed for **Domonick Mack** (Navy Veteran, Datacenter Technician L2, SysAdmin
 
 ---
 
+## Adding Your Artwork
+
+1. Drop original files (PNG, JPG, WebP, TIFF, AVIF, GIF, any size) into `art-source/`.
+2. Run `npm run art`. For each file this creates two WebP copies in `public/art/` (1600px for the 3D wall, 3200px for the lightbox), picks 4 palette colours automatically, and records everything in `src/data/artManifest.json`. Unchanged files are skipped; use `npm run art -- --force` to rebuild all.
+3. Add an entry to [`src/data/artworks.ts`](src/data/artworks.ts) with `image: '<slug>'`. The slug is printed by the script (file name, lowercased with dashes, e.g. `IMG_0079.PNG` → `img-0079`).
+
+```ts
+{
+  id: 'kicks-and-critters',
+  title: 'Kicks & Critters',
+  subtitle: 'Pop Illustration',
+  medium: 'Digital illustration',
+  year: '2021',
+  description: 'One or two sentences about the piece.',
+  image: 'img-0079',
+  featuredOnEasel: false, // true = shown on the studio easel instead of the wall
+}
+```
+
+- The north wall shows **3 pieces per page** in list order, with a PREV/NEXT pager when there are more.
+- Frames size themselves to each image's proportions (portrait, landscape and square all fit).
+- `palette`, `dimensions` and `motif` can be set to override the automatic values.
+- If an image is missing or fails to load, a procedurally painted placeholder is shown instead.
+- `art-source/` is git-ignored (originals stay local); commit the generated `public/art/` files and `artManifest.json`.
+
+---
+
 ## Local Development
 
 ### Docker (recommended)

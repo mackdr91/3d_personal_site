@@ -16,21 +16,59 @@ export interface CameraWaypoint {
   fitWidth?: number;
 }
 
+export type Palette = [string, string, string, string];
+
+/** Styles available for the procedurally painted placeholder/fallback canvas. */
+export type ArtMotif = 'solstice' | 'cyber-botanical' | 'architectural-dream' | 'nocturne-tide';
+
+/** An artwork entry as authored in `src/data/artworks.ts`. */
 export interface DigitalDrawing {
   id: string;
   title: string;
   subtitle: string;
   medium: string;
   year: string;
-  dimensions: string;
   description: string;
-  palette: [string, string, string, string];
-  motif: 'solstice' | 'cyber-botanical' | 'architectural-dream' | 'nocturne-tide' | 'astral-portrait';
-  aspect: [number, number]; // width, height in 3D units
-  position: [number, number, number];
-  rotation?: [number, number, number];
-  imageUrl?: string; // Optional external/public image path override
+  /** Slug of a processed image in `artManifest.json` (run `npm run art`). */
+  image?: string;
+  /** Shows this piece on the studio easel instead of the paginated north wall. */
   featuredOnEasel?: boolean;
+  /** Optional overrides; otherwise derived from the processed image. */
+  palette?: Palette;
+  dimensions?: string;
+  /** Placeholder painting style used when no image is set or the image fails to load. */
+  motif?: ArtMotif;
+  /** Placeholder width:height ratio when no image is set (defaults to 4:5 portrait). */
+  aspectRatio?: number;
+}
+
+/** One processed image size, as written by `scripts/process-art.mjs`. */
+export interface ArtImageVariant {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/** Manifest record for a processed artwork image. */
+export interface ArtManifestEntry {
+  source: string;
+  sourceHash: string;
+  width: number;
+  height: number;
+  palette: string[];
+  wall: ArtImageVariant;
+  full: ArtImageVariant;
+}
+
+/** Artwork with every display field resolved from overrides, manifest data and defaults. */
+export interface ResolvedArtwork extends Omit<DigitalDrawing, 'palette' | 'dimensions' | 'aspectRatio'> {
+  palette: Palette;
+  dimensions: string;
+  aspectRatio: number;
+  /** Optimised image for the 3D frame texture. */
+  wallSrc?: string;
+  /** High-resolution image for the detail lightbox. */
+  fullSrc?: string;
 }
 
 export interface GitHubRepoItem {
@@ -78,7 +116,7 @@ export interface ContactProfile {
 }
 
 export type ActiveModalPayload =
-  | { type: 'drawing'; item: DigitalDrawing; generatedDataUrl?: string }
+  | { type: 'drawing'; item: ResolvedArtwork }
   | { type: 'project'; item: GitHubRepoItem }
   | { type: 'resume'; milestone?: ResumeMilestone }
   | { type: 'contact' }

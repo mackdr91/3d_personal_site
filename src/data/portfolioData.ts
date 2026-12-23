@@ -1,13 +1,12 @@
 /**
  * Author: Domonick Mack
  * Date: 2026-12-23
- * Description: Static portfolio content: camera waypoints, drawings, curated repos, resume milestones, skills and contact profile.
+ * Description: Static portfolio content: camera waypoints, curated repos, resume milestones, skills and contact profile.
  */
 
 import {
   CameraWaypoint,
   ContactProfile,
-  DigitalDrawing,
   GitHubRepoItem,
   ResumeMilestone,
   SkillCluster,
@@ -66,66 +65,6 @@ export const CAMERA_WAYPOINTS: Record<string, CameraWaypoint> = {
     target: [5.4, 1.45, 5.6],
   },
 };
-
-export const DIGITAL_DRAWINGS: DigitalDrawing[] = [
-  {
-    id: 'drawing-1',
-    title: 'Solstice Over Glass Harbor',
-    subtitle: 'Architectural Light Study IV',
-    medium: 'Procreate & Custom GLSL Brush Engine',
-    year: '2026',
-    dimensions: '4800 × 6000 px',
-    description:
-      'An exploration of warm amber sunlight refracting through brutalist concrete arches and coastal mist. Painted with layered atmospheric glazing and textured palette knives.',
-    palette: ['#E85D04', '#FAA307', '#1D3557', '#F4F1DE'],
-    motif: 'solstice',
-    aspect: [2.3, 2.9],
-    position: [-5.6, 3.05, -7.78],
-  },
-  {
-    id: 'drawing-2',
-    title: 'Echoes of the Silent Conservatory',
-    subtitle: 'Centerpiece Digital Canvas',
-    medium: 'Digital Oil & Vector Ink on Canvas',
-    year: '2026',
-    dimensions: '7200 × 5400 px',
-    description:
-      'Bioluminescent flora intertwined with oxidized brass astrolabes inside a sunken glass conservatory. Balances geometric precision with organic brushstroke spontaneity.',
-    palette: ['#2A9D8F', '#E9C46A', '#264653', '#F4A261'],
-    motif: 'cyber-botanical',
-    aspect: [3.5, 2.65],
-    position: [0, 3.15, -7.78],
-  },
-  {
-    id: 'drawing-3',
-    title: 'Metropolis in Isometric Reverie',
-    subtitle: 'Concept Illustration Series',
-    medium: 'Clip Studio Paint & Blender Grease Pencil',
-    year: '2025',
-    dimensions: '4800 × 6000 px',
-    description:
-      'A multi-level vertical courtyard city drawn with intricate ink linework and washed in dusk terracotta and cerulean tones.',
-    palette: ['#E76F51', '#457B9D', '#1D1E2C', '#F1FAEE'],
-    motif: 'architectural-dream',
-    aspect: [2.3, 2.9],
-    position: [5.6, 3.05, -7.78],
-  },
-  {
-    id: 'drawing-4',
-    title: 'Nocturne in Cobalt & Gold Leaf',
-    subtitle: 'Studio Easel Featured Study',
-    medium: 'Procreate Impasto Study',
-    year: '2026',
-    dimensions: '4000 × 5000 px',
-    description:
-      'Displayed on the studio oak easel: a portrait of nocturnal tidal currents illuminated by gilded constellation lines.',
-    palette: ['#14213D', '#FCA311', '#E5E5E5', '#4CC9F0'],
-    motif: 'nocturne-tide',
-    aspect: [1.55, 1.95],
-    position: [-2.65, 1.92, -5.5],
-    featuredOnEasel: true,
-  },
-];
 
 export const CURATED_GITHUB_REPOS: GitHubRepoItem[] = [
   {
