@@ -3,6 +3,8 @@
 # Description: Netlify build and hosting config — Vite static build, SPA fallback,
 #              long-lived caching for hashed assets/art, and baseline security headers.
 
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
   publish = "dist"

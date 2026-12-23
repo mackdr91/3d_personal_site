@@ -31,3 +31,6 @@ coverage
 
 # Original artwork files (processed copies live in public/art/)
 art-source/
+
+# Netlify local link state (.netlify/state.json)
+.netlify
