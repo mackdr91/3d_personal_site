@@ -1,0 +1,36 @@
+# Author: Domonick Mack
+# Date: 2026-12-23
+# Description: Netlify build and hosting config — Vite static build, SPA fallback,
+#              long-lived caching for hashed assets/art, and baseline security headers.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: unknown paths serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Vite emits content-hashed file names, so these never change in place.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Processed artwork: cache for a day, revalidate after (file names are not hashed).
+[[headers]]
+  for = "/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
